@@ -1,0 +1,86 @@
+<section x-show="page === 'ppdb'" x-cloak x-transition class="py-16 min-h-screen bg-slate-50 dark:bg-navy-900">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <h2 class="font-heading text-3xl font-bold text-center text-navy-900 dark:text-white mb-8 reveal">Penerimaan Peserta Didik Baru (PPDB) 2026</h2>
+                <div class="flex justify-between items-center mb-12 relative reveal">
+                    <div class="absolute top-1/2 left-0 w-full h-1 bg-slate-200 dark:bg-slate-700 -z-10"></div>
+                    <template x-for="(step, index) in ['Registrasi', 'Dokumen', 'Pembayaran']">
+                        <div class="flex flex-col items-center bg-slate-50 dark:bg-navy-900 px-2 relative z-10">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition" 
+                                 :class="ppdbStep >= index + 1 ? 'bg-gold-500 text-navy-900' : 'bg-slate-300 dark:bg-slate-700 text-slate-600 dark:text-slate-400'" x-text="index + 1"></div>
+                            <span class="text-xs mt-2 font-medium" :class="ppdbStep >= index + 1 ? 'text-gold-600 dark:text-gold-400' : 'text-slate-500'" x-text="step"></span>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="bg-white dark:bg-navy-800 rounded-2xl shadow-xl p-8 reveal">
+                    <div x-show="ppdbStep === 1" x-transition>
+                        <h3 class="font-heading text-xl font-bold text-navy-900 dark:text-white mb-6">Langkah 1: Data Diri Calon Siswa</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Nama Lengkap</label><input type="text" class="w-full bg-slate-50 dark:bg-navy-900 border border-slate-300 dark:border-slate-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-gold-500 outline-none dark:text-white"></div>
+                            <div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">NISN</label><input type="text" class="w-full bg-slate-50 dark:bg-navy-900 border border-slate-300 dark:border-slate-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-gold-500 outline-none dark:text-white"></div>
+                            <div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Asal Sekolah (SMP/MTs)</label><input type="text" class="w-full bg-slate-50 dark:bg-navy-900 border border-slate-300 dark:border-slate-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-gold-500 outline-none dark:text-white"></div>
+                            <div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">No. WhatsApp Orang Tua</label><input type="tel" class="w-full bg-slate-50 dark:bg-navy-900 border border-slate-300 dark:border-slate-600 rounded-lg px-4 py-2 focus:ring-2 focus:ring-gold-500 outline-none dark:text-white"></div>
+                        </div>
+                        <div class="mt-8 flex justify-end">
+                            <button @click="ppdbStep = 2" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold px-6 py-2 rounded-lg transition">Lanjut ke Dokumen →</button>
+                        </div>
+                    </div>
+
+                    <div x-show="ppdbStep === 2" x-transition>
+                        <h3 class="font-heading text-xl font-bold text-navy-900 dark:text-white mb-6">Langkah 2: Unggah Dokumen</h3>
+                        <div class="space-y-6">
+                            <div class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-lg p-6 text-center hover:bg-slate-50 dark:hover:bg-navy-900 transition cursor-pointer">
+                                <p class="text-slate-600 dark:text-slate-400 font-medium">📄 Upload Scan Kartu Keluarga (KK)</p>
+                                <p class="text-xs text-slate-500 mt-1">Format: PDF/JPG, Maks 2MB</p>
+                            </div>
+                            <div class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-lg p-6 text-center hover:bg-slate-50 dark:hover:bg-navy-900 transition cursor-pointer">
+                                <p class="text-slate-600 dark:text-slate-400 font-medium">📄 Upload Scan Akta Kelahiran</p>
+                                <p class="text-xs text-slate-500 mt-1">Format: PDF/JPG, Maks 2MB</p>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex justify-between">
+                            <button @click="ppdbStep = 1" class="text-slate-600 dark:text-slate-400 font-medium hover:text-navy-900 dark:hover:text-white">← Kembali</button>
+                            <button @click="ppdbStep = 3" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold px-6 py-2 rounded-lg transition">Lanjut ke Pembayaran →</button>
+                        </div>
+                    </div>
+
+                    <div x-show="ppdbStep === 3" x-transition>
+                        <h3 class="font-heading text-xl font-bold text-navy-900 dark:text-white mb-6">Langkah 3: Konfirmasi & Pembayaran</h3>
+                        <div class="bg-slate-50 dark:bg-navy-900 p-6 rounded-xl mb-6">
+                            <div class="flex justify-between mb-2 text-sm"><span class="text-slate-600 dark:text-slate-400">Biaya Pendaftaran</span><span class="font-bold text-navy-900 dark:text-white">Rp 350.000</span></div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="text-slate-600 dark:text-slate-400">Biaya Pengembangan (Jika Diterima)</span><span class="font-bold text-navy-900 dark:text-white">Rp 5.000.000</span></div>
+                            <div class="border-t border-slate-300 dark:border-slate-700 my-3"></div>
+                            <div class="flex justify-between text-lg"><span class="font-bold text-navy-900 dark:text-white">Total yang harus dibayar sekarang</span><span class="font-bold text-gold-600 dark:text-gold-400">Rp 350.000</span></div>
+                        </div>
+                        <div class="mt-8 flex justify-between">
+                            <button @click="ppdbStep = 2" class="text-slate-600 dark:text-slate-400 font-medium hover:text-navy-900 dark:hover:text-white">← Kembali</button>
+                            <button class="bg-navy-900 dark:bg-gold-500 text-white dark:text-navy-900 font-bold px-8 py-3 rounded-lg transition flex items-center gap-2 hover:opacity-90">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                                Bayar via Virtual Account / QRIS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 reveal">
+                    <h3 class="font-heading text-xl font-bold text-navy-900 dark:text-white mb-4">Pertanyaan Umum (FAQ)</h3>
+                    <div class="space-y-3">
+                        <template x-for="(faq, index) in [
+                            {q: 'Kapan pendaftaran PPDB dibuka?', a: 'Pendaftaran gelombang 1 dibuka pada 1 Juni - 31 Juli 2026.'},
+                            {q: 'Apakah ada tes masuk?', a: 'Ya, terdapat Tes Potensi Akademik (TPA) dan wawancara yang dijadwalkan setelah pendaftaran.'},
+                            {q: 'Bagaimana jika lupa nomor registrasi?', a: 'Anda dapat menghubungi panitia PPDB via WhatsApp resmi sekolah dengan menyertakan NISN dan Nama Lengkap.'}
+                        ]">
+                            <div class="bg-white dark:bg-navy-800 rounded-lg shadow-sm overflow-hidden">
+                                <button @click="faqOpen === index ? faqOpen = null : faqOpen = index" class="w-full flex justify-between items-center p-4 text-left font-medium text-navy-900 dark:text-white hover:bg-slate-50 dark:hover:bg-navy-900 transition">
+                                    <span x-text="faq.q"></span>
+                                    <svg class="w-5 h-5 transform transition" :class="faqOpen === index ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div x-show="faqOpen === index" x-collapse class="p-4 pt-0 text-slate-600 dark:text-slate-400 text-sm border-t dark:border-slate-700">
+                                    <p class="mt-3" x-text="faq.a"></p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </section>
